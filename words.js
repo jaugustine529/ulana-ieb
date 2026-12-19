@@ -80,18 +80,7 @@ window.ULANA_WORDS = {
     line: "Polynesian Dance & Cultural Experiences"
   },
 
-  /* "Built for the room" — kept here, not shown (print: packet.html?p6=1). */
-  room: {
-    kicker: "How we work", title: "Built for the room",
-    lede: "Every production is shaped to the space and the evening — cast size, run time, live music, fire where the venue allows. One show, sized to your night.",
-    roomsLabel: "The rooms we build for",
-    rooms: ["Private estates and villas", "Resorts and hotels", "Weddings and celebrations", "Corporate evenings and incentive groups", "Festivals, venues, and community nights"],
-    carriesLabel: "What every night carries",
-    carries: ["A fully produced presentation — hula kahiko and ʻauana, Tahitian dance, and fire", "Live musicians, and a cast who grew up inside the cultures they share", "A run of show agreed with you in advance — timing, sound, fire, end time", "One point of contact, from the first call to the last torch"],
-    doneLabel: "Done right · hotel-vendor standards",
-    done: ["General liability coverage, with your venue named as additional insured", "Fire Department approval for every fire segment", "A written contract with every performer — nobody on stage without one", "Sound levels and end times agreed in advance and kept, every show", "One point of contact for you, and a show file for every night — who, when, what, and what changed"],
-    note: "Certificates and approvals for your date, on request — we’d rather show you than tell you."
-  },
+  
 
   /* The live page only. */
   live: {

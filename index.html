@@ -10,11 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Italiana&family=Marcellus&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/felt.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <script>document.documentElement.className = "js";</script>
-<!-- Ulana Productions · Profile, live edition. Words: words.js (shared with the print edition). One evening, told in order:
-     the photographs come up like stage light and drift slower than the page; words rise into place; the wordmark catches the
-     light once. Transforms and opacity only. Everything is still under reduced motion. -->
+<!-- Ulana Productions · Profile, live edition. Words: words.js (shared with the print edition). The order of the evening, as in
+     the PDF: the opening · what we believe · the people behind it · four movements · the founder · meant to be felt · let's talk.
+     One big photograph per section; photographs come up like stage light and drift slower than the page; words rise into place;
+     the wordmark catches the light once. Transforms and opacity only. Everything is still under reduced motion. -->
 <style>
 :root{
   color-scheme:dark;
@@ -32,38 +34,42 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--soot)}
-body{margin:0;background:var(--soot);color:var(--cream);font:400 18px/1.68 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body{margin:0;background:var(--soot);color:var(--cream);font:400 19px/1.7 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img{display:block;max-width:100%}
 h1,h2,h3,p,figure,blockquote{margin:0}
 a{color:inherit}
 ::selection{background:rgba(210,182,127,.35);color:#fff}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.narrow{max-width:860px}
 section{position:relative}
 .pad{padding-block:clamp(100px,12vw,180px)}
 p{text-wrap:pretty}
 
-/* type */
-.kick{display:flex;align-items:center;gap:14px;font:400 12px/1.4 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-mid)}
+/* type — bigger, fewer things */
+.kick{display:flex;align-items:center;gap:14px;font:400 12.5px/1.4 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .kick::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-mid))}
+.center{text-align:center}
 .center .kick{justify-content:center}.center .kick::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold-mid),transparent)}
-h2{font:400 clamp(46px,6.2vw,98px)/1.02 var(--display);color:var(--cream);margin-top:22px;letter-spacing:-.01em}
+h2{font:400 clamp(52px,7.2vw,116px)/1.0 var(--display);color:var(--cream);margin-top:20px;letter-spacing:-.012em}
 .ln{display:block;text-wrap:balance}
-.rule{width:120px;height:1px;background:var(--range);margin:30px 0 34px}
+.rule{width:64px;height:1px;background:linear-gradient(90deg,var(--gold),var(--gold-lo));margin:30px 0 34px}
 .center .rule{margin-inline:auto}
-.lede{font-size:clamp(19px,1.75vw,23px);line-height:1.62;color:var(--sand)}
-.copy p{font-size:clamp(17px,1.3vw,19px);line-height:1.75;color:var(--sand)}
-.copy p+p{margin-top:1.1em}
+.lede{font-size:clamp(20px,1.9vw,25px);line-height:1.6;color:var(--cream)}
+.copy p{font-size:clamp(18px,1.45vw,21px);line-height:1.78;color:var(--sand)}
+.copy p+p{margin-top:1.15em}
 
 /* buttons — soot ground, gold text, gold hairline (brand lock rule 1) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 32px;border-radius:999px;background:var(--btn);color:var(--gold);font:500 16px/1 var(--ui);letter-spacing:.02em;text-decoration:none;white-space:nowrap;border:1px solid rgba(210,182,127,.46);box-shadow:inset 0 1px 0 rgba(241,227,192,.10),0 18px 40px -24px rgba(0,0,0,.9);transition:border-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s;-webkit-tap-highlight-color:transparent}
 .btn:hover{border-color:rgba(241,227,192,.9);color:var(--gold-hi);box-shadow:inset 0 1px 0 rgba(241,227,192,.16),0 0 0 6px rgba(210,182,127,.06),0 18px 40px -24px rgba(0,0,0,.9)}
 .btn:active{transform:scale(.98)}
-.btn i{display:block;width:18px;height:1px;background:currentColor;position:relative;transition:width .3s var(--ease)}
-.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);transform-origin:center}
-.btn:hover i{width:26px}
+.arrow{width:12px;height:12px;flex:none;color:var(--gold)}
 
-/* frames — photographs come up like a stage light, then drift slower than the page */
+/* glass — a flat whisper of warm light, a fine ivory hairline, a highlight along the top edge */
+.glass{position:relative;border-radius:28px;background:rgba(241,227,192,.022);border:1px solid rgba(233,220,192,.17)}
+.glass::after{content:"";position:absolute;left:28px;right:28px;top:-1px;height:1px;background:linear-gradient(90deg,rgba(255,247,227,0),rgba(255,247,227,.42) 50%,rgba(255,247,227,0));pointer-events:none}
+
+/* framed photographs — come up like a stage light, then drift slower than the page */
 .frame{position:relative;overflow:hidden;background:#050403;border-radius:28px;isolation:isolate;box-shadow:0 70px 140px -60px #000,0 0 0 1px rgba(242,232,213,.07)}
 .frame img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
 html.js .frame img{opacity:.18;filter:saturate(.6);transition:opacity 1.8s var(--ease),filter 2.2s var(--ease)}
@@ -87,140 +93,133 @@ html.js .lit .mask>span,html.js .mask.lit>span{transform:none}
 /* a whisper of film grain over everything (static, its own layer) */
 .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.055;transform:translateZ(0);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .9 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 
-/* top bar — dark glass pill, in once the opening has passed */
+/* top bar — a solid dark pill, in once the opening has passed */
 .bar{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:50;opacity:0;pointer-events:none;transform:translate3d(0,-10px,0);transition:opacity .6s,transform .6s var(--ease-out)}
 .bar.on{opacity:1;pointer-events:auto;transform:none}
 .bar .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 8px 0 24px;border-radius:999px;background:rgba(14,12,9,.9);border:1px solid rgba(233,220,192,.14);box-shadow:inset 0 1px 0 rgba(242,232,213,.10),0 18px 50px -22px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
 .bar .mark{font:400 21px/1 var(--display);letter-spacing:.26em;background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;white-space:nowrap}
 .bar .for{font:400 11px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .bar .btn{min-height:44px;padding:0 20px;font-size:14px}
-.bar .btn i{display:none}
 
-/* I · the opening */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:center}
+/* I · the opening — the fire dancer, the whole screen */
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:center}
 .hero .media{position:absolute;inset:-4% 0 0 0;z-index:-2;will-change:transform}
-.hero .media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(1.12) saturate(1.06)}
+.hero .media picture{display:block;width:100%;height:100%}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+@media (min-aspect-ratio:1/1){.hero .media img{object-position:50% 40%;filter:brightness(1.15) saturate(1.06)}}
 html.js .hero .media img{animation:settle 9s var(--ease-out) both}
 @keyframes settle{0%{transform:scale(1.14);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:1}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,7,.78) 0%,rgba(12,10,7,.08) 24%,rgba(12,10,7,.30) 46%,rgba(12,10,7,.90) 74%,var(--soot) 100%),radial-gradient(120% 70% at 50% 100%,rgba(12,10,7,.6),transparent 60%)}
-.hero .for{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(env(safe-area-inset-top,0px) + clamp(28px,4.4vh,48px));text-align:center;font:400 12px/1.6 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--sand);text-wrap:balance}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,7,.8) 0%,rgba(12,10,7,.1) 22%,rgba(12,10,7,.06) 38%,rgba(12,10,7,.7) 60%,rgba(12,10,7,.93) 82%,var(--soot) 100%),radial-gradient(120% 70% at 50% 100%,rgba(12,10,7,.55),transparent 60%)}
+.hero .top{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(env(safe-area-inset-top,0px) + clamp(26px,4.2vh,46px));display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.hero .for{font:400 12px/1.6 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--sand);text-wrap:balance}
 .hero .for::after{content:"";display:block;width:110px;height:1px;margin:14px auto 0;background:var(--range)}
-.hero .in{width:100%;padding:0 var(--gutter) clamp(34px,5vw,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;will-change:transform,opacity}
-.lockup{display:flex;flex-direction:column;align-items:center;font-size:clamp(62px,8.8vw,124px);line-height:1;filter:drop-shadow(0 8px 34px rgba(12,10,7,.75))}
+.lockup{display:flex;flex-direction:column;align-items:center;font-size:clamp(48px,5.4vw,84px);line-height:1;filter:drop-shadow(0 8px 34px rgba(12,10,7,.75))}
 .lockup .u{display:block;font-family:var(--display);letter-spacing:.26em;text-indent:.26em;white-space:nowrap}
 .lockup .p{display:block;margin-top:.16em;font:400 .175em/1 var(--head);letter-spacing:1.4em;text-indent:1.4em;text-transform:uppercase;white-space:nowrap;color:var(--gold-mid)}
 .hero .kind{font:400 12.5px/1.6 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-wrap:balance}
-.hero h1{font:400 clamp(42px,5.4vw,76px)/1.06 var(--display);color:var(--cream);text-shadow:0 2px 30px rgba(12,10,7,.7)}
-.hero .open{max-width:35em;font:italic 400 clamp(18px,1.6vw,21px)/1.62 var(--body);color:var(--sand);text-shadow:0 2px 20px rgba(12,10,7,.9)}
+.hero .in{width:100%;padding:0 var(--gutter) clamp(30px,4.4vw,58px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;will-change:transform,opacity}
+.hero h1{font:400 clamp(48px,6.2vw,100px)/1.02 var(--display);color:var(--cream);text-shadow:0 2px 30px rgba(12,10,7,.7);letter-spacing:-.01em}
+.hero .open{max-width:34em;font:italic 400 clamp(18px,1.6vw,21px)/1.62 var(--body);color:var(--sand);text-shadow:0 2px 20px rgba(12,10,7,.9)}
 .cue{width:1px;height:58px;margin-top:6px;background:linear-gradient(180deg,var(--gold-lo),transparent);animation:cueline 2.6s ease-in-out infinite}
 @keyframes cueline{0%{transform:scaleY(0);transform-origin:top;opacity:0}30%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
 
-/* the first words — a quote that arrives word by word */
+/* her quote, word by word */
 .moment{position:relative;overflow:hidden;text-align:center;padding-block:clamp(120px,16vw,230px);background:linear-gradient(180deg,var(--soot),#120E0A 50%,var(--soot))}
-.moment blockquote{position:relative;max-width:20em;margin:0 auto;padding-inline:var(--gutter);font:italic 400 clamp(30px,4.2vw,62px)/1.3 var(--body);color:var(--cream);text-wrap:balance}
+.moment blockquote{position:relative;max-width:19em;margin:0 auto;padding-inline:var(--gutter);font:italic 400 clamp(32px,4.6vw,68px)/1.28 var(--body);color:var(--cream);text-wrap:balance}
 .words .w{display:inline-block}
 html.js .words .w{opacity:0;transform:translate3d(0,.35em,0);filter:blur(6px);transition:opacity 1s var(--ease-out),transform 1.2s var(--ease-out),filter 1.2s var(--ease-out);transition-delay:calc(var(--i) * 55ms)}
 html.js .words.lit .w{opacity:1;transform:none;filter:none}
 
+/* a scene — one big photograph across the screen, the section's title set over its fade */
+.scene{position:relative;min-height:84svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.scene .media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.scene .media img{width:100%;height:100%;object-fit:cover;filter:brightness(1.15) saturate(1.05)}
+.scene.believe .media img{filter:brightness(1.38) saturate(1.08)}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--soot) 0%,rgba(12,10,7,.25) 20%,rgba(12,10,7,.12) 42%,rgba(12,10,7,.72) 72%,var(--soot) 100%)}
+.scene .wrap{width:100%;padding-bottom:clamp(30px,4vw,56px)}
+.scene .kick,.scene h2,.scene .lede{text-shadow:0 2px 26px rgba(12,10,7,.85)}
+.scene .rule{margin-bottom:0}
+.after{padding-top:clamp(36px,4vw,60px);padding-bottom:clamp(100px,12vw,170px)}
+
 /* II · what we believe */
-.believe .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,7vw,120px);align-items:center}
-.believe .hdr{font:400 clamp(30px,3.3vw,48px)/1.15 var(--display);color:var(--sand);margin-top:22px}
-.vals{border-left:1px solid var(--hair);padding-left:clamp(20px,2.6vw,36px)}
-.vals .v{font:400 clamp(50px,7vw,108px)/1.16 var(--display);color:rgba(242,232,213,.16);transition:color 1.2s var(--ease)}
+.believe .hdr{font:400 clamp(34px,4vw,58px)/1.12 var(--display);color:var(--sand);margin-top:18px;text-wrap:balance}
+.vals{border-left:1px solid var(--hair);padding-left:clamp(22px,2.8vw,40px)}
+.vals .v{font:400 clamp(60px,9vw,150px)/1.08 var(--display);color:rgba(242,232,213,.16);transition:color 1.2s var(--ease);letter-spacing:-.01em}
 .vals .v.on{color:var(--cream)}
 .vals .amp{color:rgba(210,182,127,.3);transition:color 1.2s var(--ease)}
 .vals .v.on .amp{color:var(--gold)}
-.believe .frame{aspect-ratio:3/4.3}
 
-/* III · the founder (the one portrait) */
+/* III · the people behind it, then her line set large */
+.big-quote{position:relative;overflow:hidden;text-align:center;padding-block:clamp(110px,14vw,210px)}
+.big-quote p{font:400 clamp(44px,6.6vw,108px)/1.06 var(--display);color:var(--cream);letter-spacing:-.012em}
+
+/* IV · four movements — a photograph each */
+.moves{padding-block:clamp(70px,8vw,120px) clamp(100px,12vw,170px)}
+.move{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,7vw,120px);align-items:center}
+.move+.move{margin-top:clamp(100px,12vw,180px)}
+.move.flip .frame{order:2}
+.move .frame{aspect-ratio:4/5}
+.move .num{display:block;font:400 clamp(120px,14vw,210px)/.8 var(--display);letter-spacing:-.02em;background:linear-gradient(180deg,rgba(241,227,192,.95),rgba(176,141,87,.55) 70%,rgba(143,115,68,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.move .nm{margin-top:30px;font:400 15px/1.3 var(--head);letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.move .sub{margin:14px 0 24px;font:italic 400 clamp(28px,2.9vw,42px)/1.18 var(--body);color:var(--cream);text-wrap:balance}
+.move .copy{max-width:30em}
+
+/* V · the founder — her portrait, her words */
 .founder .grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,7vw,110px);align-items:start}
 .founder .side{position:sticky;top:110px}
 .founder .frame{aspect-ratio:3/4}
 .founder .frame img{object-position:50% 22%}
 .cap{margin-top:20px;font:400 12px/1.9 var(--head);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .cap span{color:var(--muted)}
-.founder blockquote{position:relative;margin-top:56px;padding:40px clamp(26px,3.4vw,48px) 34px;border-radius:28px;background:rgba(241,227,192,.022);border:1px solid rgba(233,220,192,.17)}
-.founder blockquote::after{content:"";position:absolute;left:28px;right:28px;top:-1px;height:1px;background:linear-gradient(90deg,rgba(255,247,227,0),rgba(255,247,227,.42) 50%,rgba(255,247,227,0));pointer-events:none}
+.founder blockquote{margin-top:56px;padding:40px clamp(26px,3.4vw,48px) 34px}
 .founder blockquote p.t{font:italic 400 clamp(21px,2vw,27px)/1.55 var(--body);color:var(--cream)}
 .founder blockquote p.by{margin-top:18px;font:400 11.5px/1.4 var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-
-/* IV · the show — a cinematic band, then four photo-led movements */
-.band{position:relative;min-height:94svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;text-align:center}
-.band .media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
-.band .media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(1.35) saturate(1.08)}
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(52% 40% at 50% 52%,rgba(12,10,7,.55),rgba(12,10,7,0) 100%),linear-gradient(180deg,var(--soot) 0%,rgba(12,10,7,.55) 22%,rgba(12,10,7,.62) 60%,var(--soot) 100%)}
-.band .wrap{width:100%}
-.band .kick{color:var(--gold);text-shadow:0 1px 14px rgba(12,10,7,.95)}
-.band .lede{max-width:28em;margin:0 auto;color:var(--cream);text-shadow:0 2px 24px rgba(12,10,7,.9)}
-.moves{padding-block:clamp(40px,6vw,90px) clamp(100px,12vw,170px)}
-.move{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:center}
-.move+.move{margin-top:clamp(90px,11vw,170px)}
-.move.flip .frame{order:2}
-.move .frame{aspect-ratio:4/5}
-.move .num{display:block;font:400 clamp(110px,13vw,190px)/.8 var(--display);letter-spacing:-.02em;background:linear-gradient(180deg,rgba(241,227,192,.95),rgba(176,141,87,.55) 70%,rgba(143,115,68,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
-.move .nm{margin-top:28px;font:400 14px/1.3 var(--head);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-.move .sub{margin:12px 0 22px;font:italic 400 clamp(26px,2.6vw,38px)/1.2 var(--body);color:var(--cream)}
-.move .copy{max-width:31em}
-
-/* V · the people behind it */
-.people .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,110px);align-items:start}
-.people .side{position:sticky;top:110px}
-.people .frame{aspect-ratio:2/3}
-.big-quote{position:relative;overflow:hidden;text-align:center;padding-block:clamp(110px,14vw,210px)}
-.big-quote p{font:400 clamp(44px,7.4vw,118px)/1.06 var(--display);color:var(--cream);letter-spacing:-.01em}
-.big-quote p .g{background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* the night, in photographs */
-.night{padding-bottom:clamp(40px,6vw,80px)}
-.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
-.frames .frame{aspect-ratio:2/3;border-radius:22px}
-.frames .frame:nth-child(2){margin-top:90px}.frames .frame:nth-child(3){margin-top:30px}.frames .frame:nth-child(4){margin-top:120px}
 
 /* VI · meant to be felt */
 .felt .head{padding-bottom:clamp(40px,5vw,64px)}
 .felt .stage{position:relative;height:min(92svh,1000px);min-height:520px;overflow:hidden;isolation:isolate}
-.felt .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 45%;will-change:transform}
+.felt .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform-origin:50% 45%;will-change:transform}
 .felt .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--soot) 0%,rgba(12,10,7,.05) 18%,rgba(12,10,7,.12) 55%,rgba(12,10,7,.9) 88%,var(--soot) 100%)}
-.felt .ov{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:1;text-align:center;padding-inline:var(--gutter);font:400 clamp(30px,4.2vw,62px)/1.18 var(--display);color:var(--cream);text-shadow:0 2px 30px rgba(12,10,7,.8)}
-.felt .after{max-width:44em;margin:clamp(30px,4vw,56px) auto 0;text-align:center}
-.felt .after p:first-child{font-size:clamp(20px,1.8vw,24px);color:var(--cream)}
+.felt .ov{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:1;text-align:center;padding-inline:var(--gutter);font:400 clamp(32px,4.4vw,66px)/1.16 var(--display);color:var(--cream);text-shadow:0 2px 30px rgba(12,10,7,.8)}
+.felt .after-copy{max-width:44em;margin:clamp(30px,4vw,56px) auto 0;text-align:center}
+.felt .after-copy p:first-child{font-size:clamp(21px,1.9vw,25px);color:var(--cream);text-wrap:balance}
 .felt .copy p.sign{margin-top:32px;font:400 12px/1.9 var(--head);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .felt .copy p.sign span{color:var(--muted)}
 
-/* VII · let's talk */
-.talk{overflow:hidden;text-align:center;background:radial-gradient(70% 55% at 50% 100%,rgba(176,58,46,.18),rgba(176,58,46,.05) 45%,transparent 75%),var(--soot)}
+/* VII · let's talk — a photograph with the wordmark, then the card */
+.talk-scene{min-height:72svh;align-items:flex-end;justify-content:center}
+.talk-scene .wrap{display:flex;justify-content:center;padding-bottom:clamp(30px,5vw,70px)}
+.talk-scene .lockup{font-size:clamp(58px,8vw,118px)}
+.talk-scene .lockup .u{background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.talk{overflow:hidden;text-align:center;padding-top:clamp(30px,4vw,60px);background:radial-gradient(70% 55% at 50% 100%,rgba(176,58,46,.16),rgba(176,58,46,.04) 45%,transparent 75%),var(--soot)}
 .talk .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.talk .lede{max-width:29em}
-.talk .btn{margin-top:42px;min-height:62px;padding:0 40px;font-size:17px}
-.contact{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font:400 16px/1.5 var(--ui);color:var(--sand)}
-.contact a{text-decoration:none;border-bottom:1px solid rgba(210,182,127,.35);padding-bottom:2px;transition:color .3s,border-color .3s}
-.contact a:hover{color:var(--gold-hi);border-color:var(--gold)}
-.contact .who{width:100%;font:400 12px/1.5 var(--head);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
-.end{margin-top:clamp(90px,10vw,140px);display:flex;flex-direction:column;align-items:center;gap:22px}
-.end .lockup{font-size:clamp(54px,7vw,88px);filter:none}
-.end .lockup .u{background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-.end .tag{font:italic 400 clamp(19px,1.8vw,24px)/1.4 var(--body);color:var(--sand)}
-.end .kind{font:400 11.5px/1.6 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-mid);text-wrap:balance}
+.talk .lede{max-width:28em}
+.talk .btn{margin-top:40px;min-height:62px;padding:0 40px;font-size:17px}
+.card{width:min(100%,760px);margin-top:44px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:28px 32px;text-align:left}
+.card .nm{font:400 clamp(28px,2.6vw,36px)/1.1 var(--display);color:var(--cream)}
+.card .rl{margin-top:9px;font:400 11px/1.4 var(--head);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.card .rows a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font:400 16.5px/1.3 var(--ui);color:var(--cream);text-decoration:none;transition:color .3s}
+.card .rows a+a{border-top:1px solid rgba(233,220,192,.13)}
+.card .rows a:hover{color:var(--gold-hi)}
+.closing{margin-top:clamp(70px,8vw,110px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.closing .tag{font:italic 400 clamp(20px,1.9vw,25px)/1.4 var(--body);color:var(--sand)}
+.closing .kind{font:400 11.5px/1.6 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-mid);text-wrap:balance}
 footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));text-align:center;font:400 11px/1.7 var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
 @media (max-width:1000px){
-  .believe .grid,.founder .grid,.people .grid,.move{grid-template-columns:1fr}
-  .founder .side,.people .side{position:static}
-  .believe .frame{max-width:560px;aspect-ratio:4/5}
-  .founder .side{max-width:480px}
-  .people .frame{aspect-ratio:4/5;max-width:560px}
-  .move .frame,.move.flip .frame{order:0;max-width:620px;aspect-ratio:4/5}
+  .founder .grid,.move{grid-template-columns:1fr}
+  .founder .side{position:static;max-width:480px}
+  .move .frame,.move.flip .frame{order:0;max-width:620px}
   .move .num{margin-top:-.42em;position:relative;z-index:1}
-  .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .frames .frame:nth-child(2){margin-top:56px}.frames .frame:nth-child(3){margin-top:0}.frames .frame:nth-child(4){margin-top:56px}
 }
-@media (max-width:760px){.bar .for{display:none}.bar .in{padding-left:20px}}
+@media (max-width:760px){.bar .for{display:none}.bar .in{padding-left:20px}.card{grid-template-columns:1fr;gap:16px;padding:24px 22px}}
 @media (max-width:560px){
   body{font-size:17px}
   .frame{border-radius:22px}
   .founder blockquote p.by{font-size:10px;letter-spacing:.2em}
   footer .sep{display:block;height:0;overflow:hidden}
   .felt .stage{height:78svh}
+  .scene{min-height:74svh}
   .hero .in{gap:15px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -242,89 +241,76 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
   var W = window.ULANA_WORDS;
   var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var mail = "mailto:" + W.talk.email + "?subject=" + encodeURIComponent(W.live.mailSubject);
-  var arrow = '<i aria-hidden="true"></i>';
-  // a photograph: a frame that lights up, its image drifting at `par` of the frame's height
-  var frame = function (src, alt, w, h, par, cls, pos) { return '<figure class="frame' + (cls ? " " + cls : "") + '"><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" data-par="' + (par || 0.08) + '"' + (pos ? ' style="object-position:' + pos + '"' : "") + '></figure>'; };
-  // headline lines that lift out of a mask, one after another
+  var arrow = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var frame = function (src, alt, w, h, par, pos) { return '<figure class="frame"><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" data-par="' + (par || 0.08) + '"' + (pos ? ' style="object-position:' + pos + '"' : "") + '></figure>'; };
   var lines = function (arr, d0) { return arr.map(function (t, i) { return '<span class="mask ln"><span style="--d:' + ((d0 || 0) + i * 0.12).toFixed(2) + 's">' + e(t) + '</span></span>'; }).join(""); };
-  var head = function (kick, titleLines) { return '<p class="kick" data-rise>' + e(kick) + '</p><h2 data-rise style="opacity:1;transform:none">' + lines(titleLines, 0.1) + '</h2><div class="rule" data-rise style="--d:.3s"></div>'; };
+  var head = function (kick, titleLines) { return '<p class="kick" data-rise>' + e(kick) + '</p><h2>' + lines(titleLines, 0.1) + '</h2><div class="rule" data-rise style="--d:.3s"></div>'; };
   var words = function (t) { return t.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + e(w) + '</span>'; }).join(" "); };
   var lockup = function (cls) { return '<div class="lockup" aria-label="Ulana Productions"><span class="u ' + (cls || "") + '">ULANA</span><span class="p">Productions</span></div>'; };
   var paras = function (arr) { return arr.map(function (t, i) { return '<p data-rise style="--d:' + (i * 0.06).toFixed(2) + 's">' + e(t) + '</p>'; }).join(""); };
-  var moves = [["hula.jpg", 900, 1350, "50% 30%"], ["auana.jpg", 1280, 1600, "50% 35%"], ["tahitian.jpg", 1280, 1600, "50% 30%"], ["fire.jpg", 1280, 1600, "55% 40%"]];
-  var moveAlt = ["A hula dancer in a haku lei, dancing at night", "A hula dancer seen from behind, arms open, at night", "A dancer of ʻori Tahiti in a white pāreu and headdress", "A Samoan fire knife dancer, both ends of the knife alight"];
+  // one big photograph across the screen; the section's words over its fade
+  var scene = function (cls, src, alt, w, h, pos, inner) { return '<section class="scene ' + cls + '"><div class="media" data-band><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" style="object-position:' + pos + '"></div><div class="wrap">' + inner + '</div></section>'; };
+  var moves = [["hula.jpg", 900, 1350, "50% 30%", "A hula dancer in a haku lei, dancing at night"], ["auana.jpg", 1280, 1600, "50% 35%", "A hula dancer seen from behind, arms open, at night"],
+               ["tahitian.jpg", 1280, 1600, "50% 30%", "A dancer of ʻori Tahiti in a white pāreu and headdress"], ["fire.jpg", 1280, 1600, "55% 40%", "A Samoan fire knife dancer, both ends of the knife alight"]];
   document.title = W.live.title;
 
   document.getElementById("page").innerHTML =
   '<header class="bar" id="bar"><div class="wrap"><div class="in"><a class="mark" href="#top" aria-label="Ulana Productions, back to the top">ULANA</a><span class="for">' + e(W.live.forLine) + '</span><a class="btn" href="' + mail + '">' + e(W.live.cta) + '</a></div></div></header>' +
   '<main id="top">' +
 
-  // I · the opening
-  '<section class="hero" id="hero"><div class="media" id="heroMedia"><img src="img/hero.jpg" alt="Fire dancers on a lawn at night on Maui, guests watching by torchlight" width="1350" height="900" fetchpriority="high" decoding="async"></div>' +
-    '<p class="for" data-rise style="--d:.2s">' + e(W.live.forLine) + '</p>' +
+  // 1 · the opening
+  '<section class="hero" id="hero"><div class="media" id="heroMedia"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/hero.jpg" width="1350" height="900"><img src="img/felt.jpg" alt="Fire dancing at night on Maui: a Tahitian dancer raising two flaming torches" width="1440" height="1800" fetchpriority="high" decoding="async"></picture></div>' +
+    '<div class="top"><p class="for" data-rise style="--d:.2s">' + e(W.live.forLine) + '</p></div>' +
     '<div class="in" id="heroIn">' +
-      '<div data-rise style="--d:.35s">' + lockup("sweep") + '</div>' +
-      '<p class="kind" data-rise style="--d:.6s">' + e(W.cover.kicker) + '</p>' +
+      '<div data-rise style="--d:.35s">' + lockup("sweep") + '</div><p class="kind" data-rise style="--d:.55s">' + e(W.cover.kicker) + '</p>' +
       '<h1 class="lit">' + lines(W.cover.title, 0.75) + '</h1>' +
       '<p class="open" data-rise style="--d:1.1s">' + e(W.live.opening) + '</p>' +
       '<div class="cue" aria-hidden="true"></div>' +
     '</div></section>' +
-
-  // the first words
   '<section class="moment"><div class="candle" aria-hidden="true"></div><blockquote class="words">' + words(W.cover.quote) + '</blockquote></section>' +
 
-  // II · what we believe
-  '<section class="believe pad"><div class="wrap grid"><div>' +
-    '<p class="kick" data-rise>' + e(W.believe.kicker) + '</p>' +
-    '<p class="hdr" data-rise style="--d:.08s">' + e(W.believe.header) + '</p><div class="rule" data-rise style="--d:.16s"></div>' +
-    '<div class="vals">' + W.believe.values.map(function (v, i) { return '<div class="v">' + (i === W.believe.values.length - 1 ? '<span class="amp">&amp;</span> ' : "") + e(v) + '</div>'; }).join("") + '</div>' +
-    '</div>' + frame("three.jpg", W.believe.photoAlt, 900, 1350, 0.1) + '</div></section>' +
+  // 2 · what we believe
+  scene("believe", "wide.jpg", "Torches and fire dancers across a lawn at night, guests seated", 1350, 900, "50% 45%",
+    '<p class="kick" data-rise>' + e(W.believe.kicker) + '</p><p class="hdr" data-rise style="--d:.1s">' + e(W.believe.header) + '</p><div class="rule" data-rise style="--d:.2s"></div>') +
+  '<section class="believe after"><div class="wrap"><div class="vals">' + W.believe.values.map(function (v, i) { return '<div class="v">' + (i === W.believe.values.length - 1 ? '<span class="amp">&amp;</span> ' : "") + e(v) + '</div>'; }).join("") + '</div></div></section>' +
 
-  // III · the founder — the one portrait
-  '<section class="founder pad" style="padding-top:0"><div class="wrap grid">' +
-    '<div class="side">' + frame("jess-ai.jpg", W.founder.photoAlt, 1086, 1448, 0.06) + '<p class="cap" data-rise>' + e(W.founder.name) + '<br><span>' + e(W.founder.role) + '</span></p></div>' +
-    '<div>' + head(W.founder.kicker, [W.founder.title]) +
-      '<div class="copy">' + paras(W.founder.paras) + '</div>' +
-      '<blockquote data-rise><p class="t">' + e(W.founder.quote) + '</p><p class="by">' + e(W.founder.quoteBy) + '</p></blockquote>' +
-    '</div></div></section>' +
+  // 3 · the people behind it
+  scene("people-scene", "pair.jpg", "Two Tahitian dancers in grass skirts and tall headdresses", 900, 1350, "50% 30%", head(W.people.kicker, W.people.title)) +
+  '<section class="after" style="padding-bottom:0"><div class="wrap narrow"><div class="copy">' + paras(W.people.paras) + '</div></div></section>' +
+  '<section class="big-quote"><div class="candle" aria-hidden="true"></div><div class="wrap"><p class="lit-on-view">' + lines(W.people.quote.split(/(?<=\.) /), 0) + '</p></div></section>' +
 
-  // IV · the show
-  '<section class="band" id="show"><div class="media" data-band><img src="img/wide.jpg" alt="Torches and fire dancers across a lawn at night, guests seated" width="1350" height="900" loading="lazy" decoding="async"></div>' +
-    '<div class="wrap center">' + head(W.show.kicker, [W.show.title]) + '<p class="lede" data-rise style="--d:.35s">' + e(W.show.lede) + '</p></div></section>' +
+  // 4 · four movements
+  scene("center", "three.jpg", "Three Tahitian dancers in grass skirts and headdresses, arms raised", 900, 1350, "50% 30%",
+    head(W.show.kicker, [W.show.title]) + '<p class="lede" data-rise style="--d:.35s;max-width:28em;margin-inline:auto">' + e(W.show.lede) + '</p>') +
   '<section class="moves"><div class="wrap">' + W.show.styles.map(function (s, i) {
       var m = moves[i];
-      return '<article class="move' + (i % 2 ? " flip" : "") + '">' + frame(m[0], moveAlt[i], m[1], m[2], 0.1, "", m[3]) +
+      return '<article class="move' + (i % 2 ? " flip" : "") + '">' + frame(m[0], m[4], m[1], m[2], 0.1, m[3]) +
         '<div class="txt"><span class="num" data-rise aria-hidden="true">' + ("0" + (i + 1)) + '</span><p class="nm" data-rise style="--d:.1s">' + e(s.name) + '</p><p class="sub" data-rise style="--d:.18s">' + e(s.sub) + '</p>' +
         '<div class="copy"><p data-rise style="--d:.26s">' + e(s.text) + '</p></div></div></article>';
     }).join("") + '</div></section>' +
 
-  // V · the people behind it
-  '<section class="people pad" style="padding-top:0"><div class="wrap grid"><div>' + head(W.people.kicker, W.people.title) +
-    '<div class="copy">' + paras(W.people.paras) + '</div></div>' +
-    '<div class="side">' + frame("pair.jpg", "Two Tahitian dancers in grass skirts and tall headdresses", 900, 1350, 0.08) + '</div></div></section>' +
-  '<section class="big-quote"><div class="candle" aria-hidden="true"></div><div class="wrap"><p class="lit-on-view">' +
-    lines(W.people.quote.split(/(?<=\.) /), 0) + '</p></div></section>' +
+  // 5 · the founder — the one portrait
+  '<section class="founder pad" style="padding-top:0"><div class="wrap grid">' +
+    '<div class="side">' + frame("jess-ai.jpg", W.founder.photoAlt, 1086, 1448, 0.06) + '<p class="cap" data-rise>' + e(W.founder.name) + '<br><span>' + e(W.founder.role) + '</span></p></div>' +
+    '<div>' + head(W.founder.kicker, [W.founder.title]) +
+      '<div class="copy">' + paras(W.founder.paras) + '</div>' +
+      '<blockquote class="glass" data-rise><p class="t">' + e(W.founder.quote) + '</p><p class="by">' + e(W.founder.quoteBy) + '</p></blockquote>' +
+    '</div></div></section>' +
 
-  // the night, in photographs
-  '<section class="night" aria-label="Photographs"><div class="wrap frames">' +
-    frame("kneel.jpg", "A Tahitian dancer kneeling with two flaming torches above her", 1200, 1500, 0.06) +
-    frame("leap.jpg", "A fire dancer leaping with a flaming staff", 900, 1350, 0.14) +
-    frame("room.jpg", "Guests applauding a fire performance at an evening event", 900, 1350, 0.04) +
-    frame("trio.jpg", "Three Samoan fire knife dancers mid-performance", 900, 1350, 0.12) +
-  '</div></section>' +
+  // 6 · meant to be felt
+  '<section class="felt pad" style="padding-bottom:clamp(100px,12vw,170px)"><div class="wrap center head">' + head(W.felt.kicker, W.felt.title) + '</div>' +
+    '<div class="stage" id="stage"><img src="img/kneel.jpg" alt="' + e(W.felt.photoAlt) + '" width="1200" height="1500" loading="lazy" decoding="async"><p class="ov lit-on-view">' + lines(W.felt.photoQuote, 0.1) + '</p></div>' +
+    '<div class="wrap"><div class="after-copy copy">' + paras(W.felt.paras) + '<p class="sign" data-rise>' + e(W.felt.sign[0]) + '<br><span>' + e(W.felt.sign[1]) + '</span></p></div></div></section>' +
 
-  // VI · meant to be felt
-  '<section class="felt pad" style="padding-bottom:0"><div class="wrap center head">' + head(W.felt.kicker, W.felt.title) + '</div>' +
-    '<div class="stage" id="stage"><img src="img/felt.jpg" alt="' + e(W.felt.photoAlt) + '" width="1440" height="1800" loading="lazy" decoding="async"><p class="ov lit-on-view">' + lines(W.felt.photoQuote, 0.1) + '</p></div>' +
-    '<div class="wrap"><div class="after copy">' + paras(W.felt.paras) + '<p class="sign" data-rise>' + e(W.felt.sign[0]) + '<br><span>' + e(W.felt.sign[1]) + '</span></p></div></div></section>' +
-
-  // VII · let's talk
-  '<section class="talk pad" id="talk"><div class="embers" aria-hidden="true"></div><div class="wrap center">' +
+  // 7 · let's talk
+  scene("talk-scene", "room.jpg", "Guests applauding a fire performance at an evening event", 900, 1350, "50% 40%", '<div data-rise>' + lockup() + '</div>') +
+  '<section class="talk" id="talk" style="padding-bottom:clamp(100px,12vw,170px)"><div class="embers" aria-hidden="true"></div><div class="wrap center">' +
     head(W.talk.kicker, [W.talk.title]) +
     '<p class="lede" data-rise style="--d:.35s">' + e(W.talk.text) + '</p>' +
     '<a class="btn" data-rise style="--d:.45s" href="' + mail + '">' + e(W.live.cta) + arrow + '</a>' +
-    '<div class="contact" data-rise style="--d:.55s"><span class="who">' + e(W.talk.name) + ' · Founder</span><a href="' + mail + '">' + e(W.talk.email) + '</a><a href="tel:+18082681337">' + e(W.talk.phone) + '</a><a href="https://www.ulanaproductions.com">' + e(W.talk.web) + '</a></div>' +
-    '<div class="end" data-rise>' + lockup() + '<p class="tag">' + e(W.talk.tagline) + '</p><p class="kind">' + e(W.talk.line) + '</p></div>' +
+    '<div class="card glass" data-rise style="--d:.55s"><div><div class="nm">' + e(W.talk.name) + '</div><div class="rl">Founder · ' + e(W.talk.company) + '</div></div>' +
+      '<div class="rows"><a href="' + mail + '"><span>' + e(W.talk.email) + '</span>' + arrow + '</a><a href="tel:+18082681337"><span>' + e(W.talk.phone) + '</span>' + arrow + '</a><a href="https://www.ulanaproductions.com"><span>' + e(W.talk.web) + '</span>' + arrow + '</a></div></div>' +
+    '<div class="closing" data-rise><p class="tag">' + e(W.talk.tagline) + '</p><p class="kind">' + e(W.talk.line) + '</p></div>' +
   '</div></section>' +
   '</main>' +
   '<footer><div class="wrap">' + (function (p) { return e(p.slice(0, -1).join(" · ")) + '<span class="sep"> · </span>' + e(p[p.length - 1]); })(W.footer.split(" · ")) + '</div></footer>';
@@ -332,29 +318,29 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO = "IntersectionObserver" in window;
 
-  // 1 · light things up as they arrive
+  // light things up as they arrive
   var targets = document.querySelectorAll(".frame, [data-rise], h2, .words, .lit-on-view");
   if (!hasIO || reduce) targets.forEach(function (t) { t.classList.add("lit"); });
   else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("lit"); io.unobserve(x.target); } }); }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
     targets.forEach(function (t) { io.observe(t); });
   }
-  // the hero's own pieces start at once
   requestAnimationFrame(function () { document.querySelectorAll(".hero [data-rise]").forEach(function (t) { t.classList.add("lit"); }); });
 
-  // 2 · the top bar comes in once the opening is behind us
+  // the top bar comes in once the opening is behind us
   var bar = document.getElementById("bar"), hero = document.getElementById("hero");
   if (hasIO) new IntersectionObserver(function (es) { bar.classList.toggle("on", !es[0].isIntersecting); }, { threshold: 0.1 }).observe(hero);
   else bar.classList.add("on");
 
   if (reduce) { document.querySelectorAll(".vals .v").forEach(function (v) { v.classList.add("on"); }); return; }
 
-  // 3 · one scroll loop: photographs drift slower than the page, the values light one by one, the opening settles away
+  // one scroll loop: photographs drift slower than the page, the values light one by one, the opening settles away
   var pars = [].slice.call(document.querySelectorAll("[data-par]")), active = new Set();
   if (hasIO) { var pio = new IntersectionObserver(function (es) { es.forEach(function (x) { x.isIntersecting ? active.add(x.target) : active.delete(x.target); }); }, { rootMargin: "20% 0px 20% 0px" }); pars.forEach(function (p) { pio.observe(p.parentNode); p.parentNode.__img = p; }); }
+  var bands = [].slice.call(document.querySelectorAll("[data-band]"));
   var vals = [].slice.call(document.querySelectorAll(".vals .v"));
   var heroMedia = document.getElementById("heroMedia"), heroIn = document.getElementById("heroIn");
-  var band = document.querySelector("[data-band]"), stage = document.getElementById("stage"), stageImg = stage.querySelector("img");
+  var stage = document.getElementById("stage"), stageImg = stage.querySelector("img");
   var ticking = false;
   function frameTick() {
     ticking = false;
@@ -370,17 +356,17 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
       p = Math.max(-1, Math.min(1, p));
       f.__img.style.transform = "translate3d(0," + (-p * parseFloat(f.__img.dataset.par) * r.height).toFixed(1) + "px,0)";
     });
-    if (band) { var br = band.parentNode.getBoundingClientRect(); if (br.bottom > 0 && br.top < vh) { var bp = (br.top + br.height / 2 - vh / 2) / (vh / 2 + br.height / 2); band.style.transform = "translate3d(0," + (-bp * 0.1 * br.height).toFixed(1) + "px,0)"; } }
+    bands.forEach(function (b) { var br = b.parentNode.getBoundingClientRect(); if (br.bottom > 0 && br.top < vh) { var bp = (br.top + br.height / 2 - vh / 2) / (vh / 2 + br.height / 2); b.style.transform = "translate3d(0," + (-bp * 0.1 * br.height).toFixed(1) + "px,0)"; } });
     var sr = stage.getBoundingClientRect();
     if (sr.bottom > 0 && sr.top < vh) { var sp = Math.max(0, Math.min(1, (vh - sr.top) / (vh + sr.height))); stageImg.style.transform = "scale(" + (1.14 - sp * 0.14).toFixed(4) + ") translate3d(0," + ((sp - 0.5) * -30).toFixed(1) + "px,0)"; }
-    vals.forEach(function (v) { if (!v.classList.contains("on") && v.getBoundingClientRect().top < vh * 0.66) v.classList.add("on"); });
+    vals.forEach(function (v) { if (!v.classList.contains("on") && v.getBoundingClientRect().top < vh * 0.7) v.classList.add("on"); });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frameTick); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   frameTick();
 
-  // 4 · a few embers over the last section
+  // a few embers behind "Let's talk"
   document.querySelectorAll(".embers").forEach(function (f) { var n = window.innerWidth < 600 ? 16 : 30; for (var i = 0; i < n; i++) { var s = document.createElement("span"); s.className = "ember"; s.style.left = (Math.random() * 100) + "%"; s.style.setProperty("--dx", (Math.random() * 90 - 45) + "px"); s.style.animationDuration = (6 + Math.random() * 6) + "s"; s.style.animationDelay = (-Math.random() * 10) + "s"; f.appendChild(s); } });
 })();
 </script>
