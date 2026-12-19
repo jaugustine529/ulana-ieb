@@ -5,7 +5,7 @@ window.ULANA_WORDS = {
   cover: {
     kicker: "Polynesian Dance & Cultural Experiences",
     title: ["Through dance,", "story and fire."],
-    quote: "“A cultural experience carried by its people, and created to be felt.”"
+    quote: "“A cultural experience, created to be felt.”"
   },
 
   believe: {
