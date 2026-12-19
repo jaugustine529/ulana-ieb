@@ -16,7 +16,7 @@ window.ULANA_WORDS = {
   },
 
   founder: {
-    kicker: "The founder", title: "The heart behind Ulana" /* Jess Dec 18: "From Molokaʻi" was not the point of the page; drawn from her quote: "the very heart behind why I do what I do" */,
+    kicker: "The founder", title: "The heart behind Ulana",
     name: "Jessica-Eva Flores", role: "Founder · Ulana Productions",
     paras: [
       "Born and raised on Molokaʻi, she grew up surrounded by the traditions and values of her ʻohana. Days spent hunting, fishing, and learning to care for the land instilled in her an appreciation for a way of life that continues to shape who she is today. Culture wasn’t something she had to learn from a book or a classroom. It was simply part of everyday life, something she grew up living, practicing, and embracing without even realizing it.",
@@ -76,7 +76,7 @@ window.ULANA_WORDS = {
     text: "We’d love to hear about your event, the occasion, and what you envision. Let’s start a conversation about how Ulana Productions can help make it special.",
     name: "Jessica-Eva Flores", phone: "(808) 268-1337", email: "jess@ulanaproductions.com",
     company: "Ulana Productions", web: "ulanaproductions.com", place: "Maui, Hawaiʻi",
-    tagline: "Weaving culture into every celebration." /* Jess Dec 18: "Carried through generations. Woven for tonight" OMIT */,
+    tagline: "Weaving culture into every celebration.",
     line: "Polynesian Dance & Cultural Experiences"
   },
 
