@@ -250,8 +250,8 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
   var paras = function (arr) { return arr.map(function (t, i) { return '<p data-rise style="--d:' + (i * 0.06).toFixed(2) + 's">' + e(t) + '</p>'; }).join(""); };
   // one big photograph across the screen; the section's words over its fade
   var scene = function (cls, src, alt, w, h, pos, inner) { return '<section class="scene ' + cls + '"><div class="media" data-band><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" style="object-position:' + pos + '"></div><div class="wrap">' + inner + '</div></section>'; };
-  var moves = [["hula.jpg", 900, 1350, "50% 30%", "A hula dancer in a haku lei, dancing at night"], ["auana.jpg", 1280, 1600, "50% 35%", "A hula dancer seen from behind, arms open, at night"],
-               ["tahitian.jpg", 1280, 1600, "50% 30%", "A dancer of ʻori Tahiti in a white pāreu and headdress"], ["fire.jpg", 1280, 1600, "55% 40%", "A Samoan fire knife dancer, both ends of the knife alight"]];
+  var moves = [["kahiko.jpg", 1280, 1600, "50% 30%", "A performer blowing a conch shell, a lit torch in one hand"], ["hula.jpg", 900, 1350, "50% 30%", "A hula dancer in a haku lei, laughing as she dances at night"],
+               ["tahitian.jpg", 1280, 1600, "50% 30%", "A dancer of ʻori Tahiti in a white pāreu and headdress"], ["fire.jpg", 900, 1350, "50% 45%", "A fire dancer leaping, both ends of the staff alight"]];
   document.title = W.live.title;
 
   document.getElementById("page").innerHTML =

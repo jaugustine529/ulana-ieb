@@ -62,7 +62,7 @@ window.ULANA_WORDS = {
 
   felt: {
     kicker: "Meant to be felt", title: ["A feeling. A connection.", "A story worth sharing."],
-    photo: "torches.jpg", photoAlt: "A Tahitian dancer turning two flaming torches at night",
+    photo: "torches.jpg", photoAlt: "A Samoan fire knife dancer, both ends of the knife alight",
     photoQuote: ["We don’t just want to perform Polynesia.", "We want to share the feeling of it as a whole."],
     paras: [
       "After more than two decades in this industry, we have learned that the most memorable experiences are the ones that leave something behind — long after the final performance.",
