@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Italiana&family=Marcellus&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="preload" as="image" href="img/hero.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="img/felt.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/open-tall.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <script>document.documentElement.className = "js";</script>
 <!-- Ulana Productions · Profile, live edition. Words: words.js (shared with the print edition). The order of the evening, as in
      the PDF: the opening · what we believe · the people behind it · four movements · the founder · meant to be felt · let's talk.
@@ -107,6 +107,18 @@ html.js .lit .mask>span,html.js .mask.lit>span{transform:none}
 .hero .media picture{display:block;width:100%;height:100%}
 .hero .media img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
 @media (min-aspect-ratio:1/1){.hero .media img{object-position:50% 40%;filter:brightness(1.15) saturate(1.06)}}
+/* phones: the dancer stands above the words, never behind the logo */
+@media (max-aspect-ratio:3/4) and (max-width:600px){
+  .hero .media{inset:28px 0 auto 0;height:64svh;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 96%);mask-image:linear-gradient(180deg,#000 52%,transparent 96%)}
+  .hero .media img{object-position:50% 0}
+}
+@media (max-aspect-ratio:3/4) and (max-width:600px) and (max-height:760px){
+  .hero .media{inset:14px 0 auto 0;height:66svh}
+  .hero .in{gap:10px!important;padding-bottom:18px}
+  .hero h1{font-size:42px}
+  .hero .open{font-size:16px;line-height:1.5}
+  .hero .cue{display:none}
+}
 html.js .hero .media img{animation:settle 9s var(--ease-out) both}
 @keyframes settle{0%{transform:scale(1.14);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:1}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,7,.8) 0%,rgba(12,10,7,.1) 22%,rgba(12,10,7,.06) 38%,rgba(12,10,7,.7) 60%,rgba(12,10,7,.93) 82%,var(--soot) 100%),radial-gradient(120% 70% at 50% 100%,rgba(12,10,7,.55),transparent 60%)}
@@ -259,7 +271,7 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
   '<main id="top">' +
 
   // 1 · the opening
-  '<section class="hero" id="hero"><div class="media" id="heroMedia"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/hero.jpg" width="1350" height="900"><img src="img/felt.jpg" alt="Fire dancing at night on Maui: a Tahitian dancer raising two flaming torches" width="1440" height="1800" fetchpriority="high" decoding="async"></picture></div>' +
+  '<section class="hero" id="hero"><div class="media" id="heroMedia"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/hero.jpg" width="1350" height="900"><img src="img/open-tall.jpg" alt="A dancer of ʻori Tahiti in a white pāreu and headdress, arms open, smiling" width="1440" height="1800" fetchpriority="high" decoding="async"></picture></div>' +
     '<div class="top"><p class="for" data-rise style="--d:.2s">' + e(W.live.forLine) + '</p></div>' +
     '<div class="in" id="heroIn">' +
       '<div data-rise style="--d:.35s">' + lockup("sweep") + '</div><p class="kind" data-rise style="--d:.55s">' + e(W.cover.kicker) + '</p>' +
