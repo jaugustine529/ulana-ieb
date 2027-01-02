@@ -71,6 +71,8 @@ h2{font:400 clamp(52px,7.2vw,116px)/1.0 var(--display);color:var(--cream);margin
 
 /* framed photographs — come up like a stage light, then drift slower than the page */
 .frame{position:relative;overflow:hidden;background:#050403;border-radius:28px;isolation:isolate;box-shadow:0 70px 140px -60px #000,0 0 0 1px rgba(242,232,213,.07)}
+.cr{position:absolute;right:16px;bottom:12px;z-index:2;margin:0;font:400 12px/1.35 var(--head);letter-spacing:.03em;color:rgba(242,232,213,.86);text-shadow:0 1px 3px rgba(12,10,7,.9),0 0 14px rgba(12,10,7,.75);pointer-events:none}
+.frame .cr{left:0;right:0;bottom:0;padding:46px 16px 13px;text-align:right;color:rgba(242,232,213,.94);background:linear-gradient(180deg,rgba(12,10,7,0),rgba(12,10,7,.66))}
 .frame img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover}
 /* nothing on this page is moved by a script while it scrolls: photos stand still, things only fade in */
 html.js .frame img{opacity:.12;transition:opacity 1.9s var(--soft)}
@@ -257,7 +259,7 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
   var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var mail = "mailto:" + W.talk.email + "?subject=" + encodeURIComponent(W.live.mailSubject);
   var arrow = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var frame = function (src, alt, w, h, par, pos) { return '<figure class="frame"><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" data-par="' + (par || 0.08) + '"' + (pos ? ' style="object-position:' + pos + '"' : "") + '></figure>'; };
+  var frame = function (src, alt, w, h, par, pos, cr) { return '<figure class="frame"><img src="img/' + src + '" alt="' + e(alt) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" data-par="' + (par || 0.08) + '"' + (pos ? ' style="object-position:' + pos + '"' : "") + '>' + (cr ? '<figcaption class="cr">' + e(cr) + '</figcaption>' : "") + '</figure>'; };
   var lines = function (arr, d0) { return arr.map(function (t, i) { return '<span class="mask ln"><span style="--d:' + ((d0 || 0) + i * 0.12).toFixed(2) + 's">' + e(t) + '</span></span>'; }).join(""); };
   var head = function (kick, titleLines) { return '<p class="kick" data-rise>' + e(kick) + '</p><h2>' + lines(titleLines, 0.1) + '</h2><div class="rule" data-rise style="--d:.3s"></div>'; };
   var words = function (t) { return t.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + e(w) + '</span>'; }).join(" "); };
@@ -299,7 +301,7 @@ footer{border-top:1px solid transparent;border-image:var(--range) 1;padding:28px
     head(W.show.kicker, [W.show.title]) + '<p class="lede" data-rise style="--d:.35s;max-width:28em;margin-inline:auto">' + e(W.show.lede) + '</p>') +
   '<section class="moves"><div class="wrap">' + W.show.styles.map(function (s, i) {
       var m = moves[i];
-      return '<article class="move' + (i % 2 ? " flip" : "") + '">' + frame(m[0], m[4], m[1], m[2], 0.1, m[3]) +
+      return '<article class="move' + (i % 2 ? " flip" : "") + '">' + frame(m[0], m[4], m[1], m[2], 0.1, m[3], m[0] === "kahiko.jpg" ? "© HawaiiMediaCollective" : "") +
         '<div class="txt"><span class="num" data-rise aria-hidden="true">' + ("0" + (i + 1)) + '</span><p class="nm" data-rise style="--d:.1s">' + e(s.name) + '</p><p class="sub" data-rise style="--d:.18s">' + e(s.sub) + '</p>' +
         '<div class="copy"><p data-rise style="--d:.26s">' + e(s.text) + '</p></div></div></article>';
     }).join("") + '</div></section>' +
